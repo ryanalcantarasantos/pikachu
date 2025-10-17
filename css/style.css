@@ -1,78 +1,135 @@
 :root{
-    --primary-color:#F5CF06;
-    --secundary-color:#8E4106;  
+    --primary-color: #F5CF06;
+    --secundary-color: #8E4106;
 }
-body{
+body {
     height: 100vh;
-    font-family: Righteous, sans-serif;
     background-color: var(--primary-color);
+    padding: 70px;
+    font-family: Righteous, sans-serif;
     display: flex;
     flex-direction: column;
-    padding: 70px ;
 }
-header{ 
-    display:flex;
+header {
+    display: flex;
+    align-items: center;
     gap: 16px;
 }
-header span{
+header span {
     font-size: 32px;
     color: var(--secundary-color);
-    font-family: Righteous, sans-serif;
 }
-main{
+
+main {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
 }
-.sombra{
+
+.sombra {
     position: absolute;
-    font-size: 400px;
+    font-size: 26vw;
     color: #ffffff55;
     z-index: -999;
     top: 50%;
     left: 50%;
-    transform: translate(-50%,-90%);
+    transform: translate(-50%,-80%);
 }
-h1{
-    flex-grow: 1;
-    font-size: 300px;
-    color: white;
+
+h1 {
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    font-size: 20vw;
+    color: white;
 }
-.container{
-    color: var(--secundary-color);
+.container {
     height: 154px;
-    padding-bottom: 75px;
     display: flex;
-    align-items: flex-end;
     justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 64px;
 }
-.container h2 {
+.descricao h2 {
     font-size: 64px;
+    color: var(--secundary-color);
 }
-.container p{
+.descricao p {
     font-size: 20px;
+    color: var(--secundary-color);
     width: 500px;
 }
-.container a{
-    width: 411px;
+
+.container a {
+    width: 400px;
     height: 100px;
-    font-size: 48px;
     background-color: var(--secundary-color);
-    color: white;
-    display:flex;
-    align-items: center;
+    display: flex;
     justify-content: center;
+    align-items: center;
+    font-size: 48px;
+    color: white;
 }
-.pikachu{
+
+.pikachu {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%,-50%);
+    z-index: 999;
 }
+
 footer{
-    color: var(--secundary-color);
     text-align: center;
+    color: var(--secundary-color)
+}
+
+/* TABLET */
+@media (max-width: 768px)  {
+    body {
+        padding: 30px;
+    }
+    .sombra{
+        transform: translate(-50%,-180%);
+    }
+    main {
+        justify-content: space-between;
+    }
+    h1{
+        align-items: start;
+        transform: translateY(40%);
+        flex-grow: 0;
+    }
+    .container{
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+        padding: 0;
+    }
+    .descricao p {
+        text-align: center;
+    }
+    footer {
+        display: none;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+    .descricao h2 {
+        font-size: 38px;
+    }
+    .descricao p {
+        display: none;
+    }
+    .sombra {
+        transform: translate(-50%,-230%);
+    }
+    .pikachu {
+        height: 50vh;
+    }
+    .container a {
+        width: 100%;
+    }
 }
